@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="google-adsense-account" content="ca-pub-9123074917105769" />
+<title>카페인·Crash Gradient 가이드 — C·H·N·O Crash</title>
+<meta name="description" content="카페인 반감기 계산, Crash Gradient가 색을 고르는 방식, 시간 미리보기, 바코드 스캔과 수면 피드백 기반 반감기 보정의 원리를 정리했습니다." />
+<meta name="theme-color" content="#070a12" />
+<link rel="canonical" href="https://jjoljjol.github.io/C-H-N-O-crash/guide.html" />
+<meta property="og:title" content="카페인·Crash Gradient 가이드 — C·H·N·O Crash" />
+<meta property="og:description" content="잔량 계산식부터 색 보간, 바코드 조회, 수면 피드백 보정까지 — 이 앱의 숫자와 색이 만들어지는 과정." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://jjoljjol.github.io/C-H-N-O-crash/guide.html" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="stylesheet" href="docs.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "카페인 잔량은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "마신 양에 0.5의 (경과 시간 ÷ 반감기) 제곱을 곱해 더합니다. 반감기는 기본 5시간이고 나이에 따라 4.6~6시간으로 보정되며, 수면 기록으로 개인값을 3.0~9.0시간 안에서 맞출 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "화면 색은 왜 바뀌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "체내 카페인을 숙면 임계값으로 나눈 비율에 따라 다섯 정거장(에스프레소 앰버, 선셋 코랄, 트와라이트 인디고, 코발트 블루, 미드나잇 네이비) 사이를 OKLab 색 공간에서 연속 보간합니다. 그래서 잔량이 줄어드는 동안 색이 끊김 없이 흐릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "바코드 스캔은 어떻게 동작하고, 사진은 어디로 가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "브라우저의 BarcodeDetector 또는 필요할 때만 불러오는 ZXing으로 카메라·사진에서 숫자를 읽습니다. 영상과 사진은 기기 안에서만 처리되고, 읽어 낸 바코드 숫자만 Open Food Facts에 보내 제품명과 용량을 조회합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수면 피드백은 반감기를 어떻게 보정하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "누운 시각과 잠들기까지 걸린 시간을 기록하면, 그날의 카페인 기록으로 계산한 잔량이 기대 잠들기 시간과 얼마나 어긋나는지 비교합니다. 3.0~9.0시간 범위에서 격자 탐색으로 반감기를 추정하고, 한 번에 1.5시간까지만 움직입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 앱이 알려주는 시각에 자면 정말 잘 잘 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "숫자는 약동학 추정치입니다. 개인차, 복용 중인 약, 흡연·임신 여부, 그날의 스트레스에 따라 크게 달라집니다. 계산된 시각은 참고로만 쓰고, 잠이 오지 않으면 억지로 맞추지 마세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기록은 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모든 기록은 브라우저의 localStorage에만 저장되고 서버로 전송되지 않습니다. 브라우저 데이터를 지우거나 시크릿 모드를 닫으면 함께 사라집니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+
+<header class="doc-bar">
+  <a class="doc-brand" href="./">C·H·N·O <span>CRASH · GUIDE</span></a>
+  <nav class="doc-nav" aria-label="문서 메뉴">
+    <a href="./">앱</a>
+    <a href="guide.html" aria-current="page">가이드</a>
+    <a href="privacy.html">개인정보</a>
+    <a href="terms.html">약관</a>
+    <a href="https://github.com/jjoljjol/C-H-N-O-crash" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main class="doc-wrap" id="content">
+  <p class="doc-kicker">Guide</p>
+  <h1 class="doc-title">카페인은 색으로 줄어듭니다</h1>
+  <p class="doc-lead">C·H·N·O Crash는 마신 음료의 카페인이 체내에서 얼마나 남았는지 계산하고, 그 잔량을 화면 전체의 색으로 보여 줍니다. 이 문서는 숫자와 색이 만들어지는 과정, 그리고 새로 붙은 네 가지 기능(시간 미리보기·내 음료·바코드·수면 피드백)의 원리를 정리합니다.</p>
+  <p class="doc-meta">최초 작성 2026-12-08 · AIorSI 프로젝트 · 계산은 모두 브라우저 안에서 이루어집니다.</p>
+
+  <nav class="toc" aria-label="목차">
+    <p>목차</p>
+    <ol>
+      <li><a href="#what">무엇이 달라졌나</a></li>
+      <li><a href="#math">잔량 계산과 숙면 임계</a></li>
+      <li><a href="#gradient">Crash Gradient — 색이 흐르는 방식</a></li>
+      <li><a href="#preview">시간 흐름 미리보기</a></li>
+      <li><a href="#custom">내 음료와 즐겨찾기</a></li>
+      <li><a href="#barcode">바코드 스캔</a></li>
+      <li><a href="#sleep">수면 피드백과 반감기 보정</a></li>
+      <li><a href="#practice">오늘 몇 시까지 마셔도 될까</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+      <li><a href="#data">데이터 출처와 한계</a></li>
+    </ol>
+  </nav>
+
+  <div class="doc-body">
+    <h2 id="what">1. 무엇이 달라졌나</h2>
+    <p>1편 <a href="https://jjoljjol.github.io/C-H-N-O-Timer/">C·H·N·O Timer</a>는 음료를 누르면 잔량과 숙면 가능 시각을 계산했습니다. Crash는 같은 계산 위에 <strong>보는 방식</strong>을 얹었습니다. 잔량이 많을 때는 에스프레소처럼 뜨겁고, 줄어들수록 인디고를 지나 미드나잇으로 가라앉습니다. 화면을 읽지 않아도 지금이 각성 구간인지 수면 준비 구간인지 색으로 먼저 알 수 있습니다.</p>
+    <ul>
+      <li><strong>Crash Gradient</strong> — 잔량 비율에 따라 배경·카드 글로우·액센트가 연속으로 변합니다.</li>
+      <li><strong>시간 미리보기 슬라이더</strong> — +0~+14시간을 드래그하면 그 시점의 잔량과 색을 미리 봅니다.</li>
+      <li><strong>내 음료</strong> — 이름·분류·용량·카페인을 직접 넣어 기본 DB와 똑같이 검색·즐겨찾기·원클릭 기록.</li>
+      <li><strong>바코드 스캔</strong> — 카메라·사진·직접 입력으로 바코드를 읽어 제품명과 용량을 채웁니다.</li>
+      <li><strong>수면 피드백</strong> — 실제로 누워 잠든 기록으로 개인 반감기를 3.0~9.0시간 안에서 보정합니다.</li>
+    </ul>
+
+    <h2 id="math">2. 잔량 계산과 숙면 임계</h2>
+    <p>카페인은 간에서 대사되며, 혈중 농도는 대략 지수적으로 줄어듭니다. 앱은 1차 반감기 모델을 씁니다.</p>
+    <div class="formula">C(t) = Σ Cᵢ · 0.5 ^ ((t − tᵢ) / t½)
+
+Cᵢ: i번째 잔의 카페인(mg),  tᵢ: 마신 시각,  t½: 개인 반감기(시간)</div>
+    <p>여러 잔을 마셔도 각 잔이 따로 줄어든 뒤 더해집니다. 그래서 오후 3시 아메리카노와 저녁 7시 반 커피가 겹치는 상황도 그대로 계산됩니다.</p>
+
+    <h3>반감기</h3>
+    <p>기본값은 <strong>5.0시간</strong>입니다. 문헌에서 보고되는 성인 평균은 대략 3~7시간이고, 흡연자는 짧아지고 임신·간질환·일부 약물에서는 길어집니다. 앱은 나이만 보정합니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>나이</th><th>보정 계수</th><th>기본 5.0시간일 때</th></tr></thead>
+        <tbody>
+          <tr><td>19세 미만</td><td>0.92</td><td>4.6시간</td></tr>
+          <tr><td>20~49세</td><td>1.00</td><td>5.0시간</td></tr>
+          <tr><td>50~64세</td><td>1.10</td><td>5.5시간</td></tr>
+          <tr><td>65세 이상</td><td>1.20</td><td>6.0시간</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>숙면 임계값</h3>
+    <p>잠들기와 깊은 잠을 방해하지 않는 수준을 체중과 민감도로 환산합니다. 기본(보통)은 체중 1kg당 0.7mg — 70kg이면 <strong>49mg</strong>입니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>민감도</th><th>기준</th><th>70kg 기준</th></tr></thead>
+        <tbody>
+          <tr><td>민감</td><td>0.5mg/kg</td><td>35mg</td></tr>
+          <tr><td>보통</td><td>0.7mg/kg</td><td>49mg</td></tr>
+          <tr><td>둔감</td><td>1.0mg/kg</td><td>70mg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>설정에서 직접 지정할 수도 있습니다. 이 값은 진단 기준이 아니라 “이 정도면 잠자리에 부담이 적다”는 실용선입니다.</p>
+
+    <h3>1일 권고량</h3>
+    <p>성인은 하루 400mg, 임신 중에는 300mg이 널리 쓰이는 상한입니다. 만 19세 미만은 체중 1kg당 2.5mg(식약처 기준)으로 계산합니다. 앱은 이 선을 넘는 기록을 하루 합계로 막아 세우고, 취침 시각까지 남을 잔량이 임계를 넘으면 한 번 더 확인합니다.</p>
+
+    <h2 id="gradient">3. Crash Gradient — 색이 흐르는 방식</h2>
+    <p>색은 “잔량 ÷ 숙면 임계” 비율 하나로 정해집니다. 이 비율이 1이면 숙면 경계, 2면 두 배, 0이면 카페인이 거의 없는 상태입니다. 다섯 정거장을 두고 그 사이를 연속으로 보간합니다.</p>
+    <div class="stops">
+      <div class="stop"><span class="swatch" style="background:linear-gradient(135deg,#ff9a34,#c2410c)"></span><span><b>에스프레소 앰버</b><span>각성 · 고농도 · 임계의 2.4배 이상</span></span></div>
+      <div class="stop"><span class="swatch" style="background:linear-gradient(135deg,#ff6f61,#b5235a)"></span><span><b>선셋 코랄</b><span>전환기 · 아직 높음 · 1.55배 부근</span></span></div>
+      <div class="stop"><span class="swatch" style="background:linear-gradient(135deg,#6a73ff,#2b36a8)"></span><span><b>트와라이트 인디고</b><span>경계 · 숙면 임계 · 1.0배 부근</span></span></div>
+      <div class="stop"><span class="swatch" style="background:linear-gradient(135deg,#3f7ae0,#1f3f8f)"></span><span><b>코발트 블루</b><span>감소 · 수면 준비 · 0.55배 부근</span></span></div>
+      <div class="stop"><span class="swatch" style="background:linear-gradient(135deg,#8fb4ea,#27406e)"></span><span><b>미드나잇 네이비</b><span>고요 · 0mg 근접 · 0.15배 이하</span></span></div>
+    </div>
+    <p>보간은 sRGB가 아니라 <strong>OKLab</strong>에서 합니다. sRGB에서 두 색을 섞으면 중간이 탁해지기 쉬운데, OKLab은 사람이 느끼는 밝기·색도에 가깝게 정렬된 공간이라 앰버에서 인디고로 넘어갈 때도 채도가 자연스럽게 유지됩니다.</p>
+    <p>색은 CSS 사용자 속성(<code>--bg-top</code>, <code>--glow-a</code>, <code>--accent</code> 등)으로 주입되고, <code>@property</code>로 등록되어 있어 브라우저가 1.2초에 걸쳐 부드럽게 이어 그립니다. 잔량은 20초마다 다시 계산되고, 미리보기 슬라이더를 움직이면 즉시 반영됩니다.</p>
+    <div class="note mint"><b>색은 장식이 아니라 정보입니다.</b> 화면 위쪽 큰 숫자가 잔량(mg)이고, 색은 그 숫자를 “지금 얼마나 각성 상태인가”로 번역한 것입니다.</div>
+
+    <h2 id="preview">4. 시간 흐름 미리보기</h2>
+    <p>음료를 기록한 직후에는 숫자가 크게 보이지만, 몇 시간 뒤 어떻게 되는지는 감이 오지 않습니다. 슬라이더를 +14시간까지 끌면 그 시점의 잔량, 숙면까지 남은 시간, 배경색을 함께 보여 줍니다. “지금으로”를 누르면 원래대로 돌아옵니다.</p>
+    <ul>
+      <li>슬라이더는 0.25시간(15분) 단위입니다.</li>
+      <li>미리보기 중에는 큰 숫자·상태 배지·색이 모두 그 시점 기준으로 바뀝니다.</li>
+      <li>음료를 새로 기록하면 자동으로 “지금”으로 돌아옵니다.</li>
+    </ul>
+
+    <h2 id="custom">5. 내 음료와 즐겨찾기</h2>
+    <p>DB에 없는 음료는 이름·분류(커피/티/에너지/기타)·용량(mL)·카페인(mg) 네 칸으로 추가합니다. 저장하면 기본 DB와 같은 목록에 섞여 검색되고, 별표로 즐겨찾기에 넣고, ＋ 버튼으로 바로 기록할 수 있습니다. 100mL당 카페인도 자동으로 계산해 보여 주므로 다른 음료와 비교하기 쉽습니다.</p>
+    <p>내 음료는 브라우저의 localStorage에만 저장됩니다. 같은 기기·같은 브라우저에서만 보이고, 브라우저 데이터를 지우면 함께 사라집니다.</p>
+
+    <h2 id="barcode">6. 바코드 스캔</h2>
+    <p>세 가지 방법을 제공합니다.</p>
+    <ol>
+      <li><strong>카메라</strong> — <code>getUserMedia</code>로 후면 카메라를 열고, 브라우저 내장 <code>BarcodeDetector</code>가 EAN-13·UPC·Code 128 등을 읽습니다. 내장 감지기가 없으면 <code>@zxing/browser</code>를 그때만 CDN에서 불러옵니다.</li>
+      <li><strong>사진</strong> — 카메라 권한이 없거나 이미 찍어 둔 사진이 있으면 파일을 올려 같은 방식으로 읽습니다.</li>
+      <li><strong>번호 직접 입력</strong> — 8~14자리 숫자를 넣으면 조회합니다.</li>
+    </ol>
+    <p>읽어 낸 번호는 무료 오픈 DB인 <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a>에서 조회합니다. 제품명·브랜드·용량을 가져오고, 카페인 정보가 있으면 mg로 환산해 채웁니다. 이 정보는 비어 있는 제품이 많고 사용자가 입력한 값도 섞여 있으므로, 저장 전에 용량과 카페인을 한 번 확인해 주세요.</p>
+    <div class="note"><b>사진과 영상은 나가지 않습니다.</b> 카메라 프레임과 업로드한 사진은 브라우저 안에서만 분석되고 서버로 전송되지 않습니다. 조회할 때 나가는 것은 바코드 숫자 하나뿐입니다.</div>
+
+    <h2 id="sleep">7. 수면 피드백과 반감기 보정</h2>
+    <p>같은 양을 마셔도 어떤 사람은 일찍 잠들고 어떤 사람은 오래 뒤척입니다. 앱은 이 차이를 개인 반감기로 흡수합니다.</p>
+    <h3>기록하는 법</h3>
+    <p>“기록하고 보정”을 눌러 <strong>누운 시각</strong>, <strong>잠들기까지 걸린 시간(분)</strong>, <strong>수면 체감</strong>을 적습니다. 그 시점의 카페인 기록도 함께 저장됩니다.</p>
+    <h3>추정 방식</h3>
+    <p>임계 대비 잔량 x에 대해 기대 잠들기 시간을 다음처럼 둡니다.</p>
+    <div class="formula">기대 잠들기(분) = 20 + 60 × ln(1 + x)   (최대 180분)
+x = 그 시각의 잔량 ÷ 숙면 임계값</div>
+    <p>반감기 후보를 3.0~9.0시간까지 0.05시간 간격으로 바꿔 보며, 각 기록의 실제 잠들기 시간과 기대값의 제곱오차가 가장 작은 값을 고릅니다. 표본이 적으면 현재 값에 강하게 붙잡아 두고(정규화), 기록이 쌓일수록 데이터 쪽으로 움직입니다. 한 번 적용할 때는 <strong>최대 1.5시간</strong>까지만 바뀝니다.</p>
+    <div class="note danger"><b>이 보정은 진단이 아닙니다.</b> 잠들기까지의 시간은 스트레스·조명·운동·술·약에 따라 크게 달라집니다. 기록이 2개 미만이면 보정을 제안하지 않고, 계산된 반감기는 다음 잔량 예측에만 조용히 쓰입니다. 몸 상태가 이상하면 의료진과 상담하세요.</div>
+
+    <h2 id="practice">8. 오늘 몇 시까지 마셔도 될까</h2>
+    <p>“카페인은 취침 6시간 전까지”라는 말이 널리 쓰이지만, 실제로는 양과 반감기에 따라 다릅니다. 숙면 임계가 49mg, 반감기가 5시간이라면:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>마지막 잔</th><th>카페인</th><th>임계 아래로 내려가는 시각</th></tr></thead>
+        <tbody>
+          <tr><td>아메리카노 Tall</td><td>150mg</td><td>약 8시간 30분 뒤</td></tr>
+          <tr><td>메가리카노 946ml</td><td>354mg</td><td>약 14시간 15분 뒤</td></tr>
+          <tr><td>에너지드링크 250ml</td><td>80mg</td><td>약 3시간 30분 뒤</td></tr>
+          <tr><td>녹차 300ml</td><td>30mg</td><td>임계 이하 — 즉시</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>앱의 큰 숫자는 “지금”, 그 아래 문장은 “숙면 임계 아래로 내려가기까지 남은 시간”입니다. 잠자리에 들기 전에 그 문장을 보면 오늘 더 마셔도 되는지 판단할 수 있습니다.</p>
+
+    <h2 id="faq">9. 자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>카페인 잔량은 어떻게 계산하나요?</summary><p>마신 양에 0.5의 (경과 시간 ÷ 반감기) 제곱을 곱해 모두 더합니다. 반감기는 기본 5시간이고 나이에 따라 4.6~6시간으로 보정되며, 수면 기록으로 개인값을 3.0~9.0시간 안에서 맞출 수 있습니다.</p></details>
+      <details><summary>화면 색은 왜 바뀌나요?</summary><p>잔량을 숙면 임계값으로 나눈 비율에 따라 다섯 정거장 사이를 OKLab에서 연속 보간합니다. 잔량이 줄어드는 동안 색이 끊김 없이 흐르고, 배경·카드 글로우·액센트가 함께 움직입니다.</p></details>
+      <details><summary>바코드 스캔은 어떻게 동작하고, 사진은 어디로 가나요?</summary><p>브라우저의 BarcodeDetector 또는 필요할 때만 불러오는 ZXing으로 카메라·사진에서 숫자를 읽습니다. 영상과 사진은 기기 안에서만 처리되고, 읽은 바코드 숫자만 Open Food Facts에 보내 조회합니다.</p></details>
+      <details><summary>수면 피드백은 반감기를 어떻게 보정하나요?</summary><p>누운 시각과 잠들기까지 걸린 시간을 기록하면, 그날의 카페인 기록으로 계산한 잔량과 비교해 3.0~9.0시간 범위에서 가장 잘 맞는 반감기를 찾습니다. 한 번에 1.5시간까지만 움직입니다.</p></details>
+      <details><summary>이 앱이 알려주는 시각에 자면 정말 잘 잘 수 있나요?</summary><p>숫자는 약동학 추정치입니다. 개인차, 복용 중인 약, 흡연·임신 여부, 그날의 스트레스에 따라 크게 달라집니다. 참고로만 쓰고, 잠이 오지 않으면 억지로 맞추지 마세요.</p></details>
+      <details><summary>기록은 어디에 저장되나요?</summary><p>모든 기록은 브라우저 localStorage에만 저장되고 서버로 전송되지 않습니다. 브라우저 데이터를 지우거나 시크릿 모드를 닫으면 함께 사라집니다.</p></details>
+    </div>
+
+    <h2 id="data">10. 데이터 출처와 한계</h2>
+    <p>음료 DB(27개 브랜드·63개 음료·122개 용량)는 브랜드 공식 영양정보, 제품 라벨, 식약처 자료를 2026-12-08 기준으로 정리한 것입니다. 원두·레시피·얼음 양·시즌에 따라 실제 카페인은 달라질 수 있고, 일부 사이즈는 공식 표기가 없어 비례로 계산했습니다.</p>
+    <ul>
+      <li>브랜드 공식 페이지가 공개한 값은 <code>official</code>, 비례 계산·추정은 <code>secondary</code>/<code>estimated</code>로 표시했습니다.</li>
+      <li>Open Food Facts 값은 사용자 입력이 섞인 오픈 데이터라 정확성을 보장하지 않습니다.</li>
+      <li>이 앱은 의료기기가 아니며, 카페인 민감증·부정맥·임신·수면장애가 있다면 의료진의 안내를 우선하세요.</li>
+    </ul>
+
+    <div class="doc-cta">
+      <a class="btn primary" href="./">앱 열기</a>
+      <a class="btn" href="privacy.html">개인정보처리방침</a>
+      <a class="btn" href="https://github.com/jjoljjol/C-H-N-O-crash" target="_blank" rel="noopener">소스 보기</a>
+    </div>
+
+    <footer class="doc-foot">
+      <nav>
+        <a href="./">C·H·N·O Crash</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="terms.html">이용약관</a>
+        <a href="https://jjoljjol.github.io/">AIorSI</a>
+      </nav>
+      <p>AIorSI 프로젝트 · MIT License · 의학적 조언이 아닙니다.</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

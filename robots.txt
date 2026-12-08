@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+# Google AdSense 광고 크롤러 — 광고 게재를 위해 페이지 접근을 허용합니다.
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+Sitemap: https://jjoljjol.github.io/C-H-N-O-crash/sitemap.xml

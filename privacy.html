@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="google-adsense-account" content="ca-pub-9123074917105769" />
+<title>개인정보처리방침 — C·H·N·O Crash</title>
+<meta name="description" content="C·H·N·O Crash는 계정도 서버도 없이 브라우저 안에서만 동작합니다. 무엇을 저장하고, 무엇이 기기 밖으로 나가는지 정리했습니다." />
+<meta name="theme-color" content="#070a12" />
+<link rel="canonical" href="https://jjoljjol.github.io/C-H-N-O-crash/privacy.html" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="docs.css" />
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+
+<header class="doc-bar">
+  <a class="doc-brand" href="./">C·H·N·O <span>CRASH</span></a>
+  <nav class="doc-nav" aria-label="문서 메뉴">
+    <a href="./">앱</a>
+    <a href="guide.html">가이드</a>
+    <a href="privacy.html" aria-current="page">개인정보</a>
+    <a href="terms.html">약관</a>
+    <a href="https://github.com/jjoljjol/C-H-N-O-crash" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main class="doc-wrap" id="content">
+  <p class="doc-kicker">Privacy</p>
+  <h1 class="doc-title">개인정보처리방침</h1>
+  <p class="doc-lead">C·H·N·O Crash에는 회원가입도, 로그인도, 앱 서버도 없습니다. 입력한 것은 브라우저 안에만 남고, 기기 밖으로 나가는 것은 바코드 숫자와 광고 요청뿐입니다.</p>
+  <p class="doc-meta">시행일 2026-12-08 · 운영 AIorSI (jjoljjol)</p>
+
+  <div class="doc-body">
+    <h2>1. 수집하지 않는 것</h2>
+    <p>이름, 전화번호, 이메일 주소, 생년월일 원본, 위치 좌표, 연락처, 사진첩, 계정 비밀번호를 <strong>수집하지 않습니다</strong>. 서버가 없으므로 이런 정보를 받아 둘 곳도 없습니다.</p>
+
+    <h2>2. 기기 안에만 저장되는 것</h2>
+    <p>앱은 다음 값을 브라우저의 <code>localStorage</code>에 저장합니다. 서버로 전송되지 않으며, 브라우저 데이터를 지우면 함께 삭제됩니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>저장 키</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td><code>chno.crash.profile.v1</code></td><td>나이, 체중, 민감도, 취침 시각, 숙면 임계값, 개인 반감기</td></tr>
+          <tr><td><code>chno.crash.doses.v1</code></td><td>마신 음료 이름·용량·카페인·시각 기록</td></tr>
+          <tr><td><code>chno.crash.fav.v1</code> · <code>chno.crash.recent.v1</code></td><td>즐겨찾기와 최근 기록한 음료 ID</td></tr>
+          <tr><td><code>chno.crash.lastVariant.v1</code></td><td>음료별로 마지막에 고른 사이즈</td></tr>
+          <tr><td><code>chno.crash.custom.v1</code></td><td>직접 추가한 내 음료(이름·분류·용량·카페인·바코드)</td></tr>
+          <tr><td><code>chno.crash.sleep.v1</code></td><td>수면 피드백 기록(누운 시각, 잠들기까지 걸린 시간, 체감, 그날의 카페인 기록 사본)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>이 값은 사용자의 기기에서만 읽히며, 운영자는 열람할 수 없습니다.</p>
+
+    <h2>3. 카메라와 사진</h2>
+    <p>바코드 스캔을 시작할 때만 카메라 권한을 요청합니다. <strong>카메라 영상과 업로드한 사진은 브라우저 메모리 안에서 분석되고, 어디에도 저장·전송되지 않습니다.</strong> 스캔을 멈추거나 창을 닫으면 카메라 스트림은 즉시 종료됩니다. 사진은 파일 선택기로 고른 이미지를 그 자리에서 읽고, 페이지를 떠나면 사라집니다.</p>
+
+    <h2>4. 기기 밖으로 나가는 것</h2>
+    <ul>
+      <li><strong>바코드 숫자</strong> — 제품명·용량을 찾기 위해 무료 오픈 DB인 Open Food Facts(<code>world.openfoodfacts.org</code>)에 바코드 번호만 전송합니다. 그 외의 기록은 함께 보내지 않습니다.</li>
+      <li><strong>ZXing 폴백</strong> — 브라우저에 내장 바코드 감지기가 없을 때만 <code>cdn.jsdelivr.net</code>에서 스캔 라이브러리를 내려받습니다. 이 요청에는 스캔 내용이 포함되지 않습니다.</li>
+      <li><strong>광고</strong> — 페이지에는 Google AdSense 스크립트가 포함되어 있습니다. Google은 광고 제공을 위해 쿠키·기기 식별자·대략적인 위치(IP 기반) 등을 사용할 수 있습니다. 이는 <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">Google의 광고 정책</a>을 따릅니다.</li>
+      <li><strong>호스팅</strong> — 사이트는 GitHub Pages로 제공되며, 접속 시 GitHub가 IP 주소 등 일반적인 접속 기록을 처리합니다.</li>
+    </ul>
+    <p>앱 자체에는 방문자 분석 도구, 픽셀, 자체 서버 로그가 없습니다.</p>
+
+    <h2>5. 광고와 쿠키</h2>
+    <p>Google AdSense는 맞춤 광고를 위해 쿠키를 사용할 수 있습니다. 브라우저 설정에서 쿠키를 차단하거나 <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다. 광고를 차단해도 앱의 계산과 기록 기능은 모두 정상 동작합니다.</p>
+
+    <h2>6. 아동</h2>
+    <p>이 앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 별도로 수집하지 않습니다. 만 19세 미만은 체중 기준 1일 권고량(2.5mg/kg)이 적용됩니다.</p>
+
+    <h2>7. 이용자의 권리</h2>
+    <p>모든 기록은 기기에 있으므로, 브라우저 설정에서 사이트 데이터를 삭제하면 즉시 지워집니다. 앱 안의 “오늘 기록 지우기”, 내 음료 삭제, 수면 기록 삭제 버튼으로 개별 항목도 지울 수 있습니다.</p>
+
+    <h2>8. 보관 기간</h2>
+    <p>운영자는 보관하는 데이터가 없습니다. 기기의 기록은 사용자가 지울 때까지 남습니다.</p>
+
+    <h2>9. 방침의 변경</h2>
+    <p>기능이 바뀌어 이 방침을 고칠 때는 이 페이지의 시행일과 내용을 갱신합니다. 중요한 변경은 앱 화면 또는 저장소 커밋으로 알립니다.</p>
+
+    <h2>10. 문의</h2>
+    <p>개인정보 관련 문의는 <a href="https://github.com/jjoljjol/C-H-N-O-crash/issues" target="_blank" rel="noopener">GitHub 저장소의 이슈</a>로 남겨 주세요. 개인 메일 주소는 공개하지 않습니다.</p>
+
+    <div class="doc-cta">
+      <a class="btn primary" href="./">앱 열기</a>
+      <a class="btn" href="terms.html">이용약관</a>
+    </div>
+
+    <footer class="doc-foot">
+      <nav>
+        <a href="./">C·H·N·O Crash</a>
+        <a href="guide.html">가이드</a>
+        <a href="terms.html">이용약관</a>
+        <a href="https://jjoljjol.github.io/">AIorSI</a>
+      </nav>
+      <p>AIorSI 프로젝트 · MIT License · 시행일 2026-12-08</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

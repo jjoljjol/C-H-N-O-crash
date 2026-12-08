@@ -1,0 +1,1926 @@
+{
+  "schema_version": 1,
+  "locale": "ko-KR",
+  "checked_at": "2026-12-08",
+  "note": "국내 판매 중인 카페인 함유 음료의 브랜드 공식 표기·라벨·식약처 자료를 정리한 참고 DB. 레시피·사이즈는 매장/시즌에 따라 바뀔 수 있다.",
+  "sources": [
+    {
+      "id": "starbucks",
+      "label": "스타벅스 코리아 음료 영양정보 (Tall 기준 표)",
+      "url": "https://www.starbucks.co.kr/menu/drink_list.do?CATE_CD=product_cold_drink",
+      "checked": "2026-12-08",
+      "note": "공식 웹은 Tall(355ml) 수치만 공개한다. Grande/Venti는 공식 앱의 사이즈별 표기와 샷 수(톨2·그란데3·벤티4)로 계산했다."
+    },
+    {
+      "id": "mega",
+      "label": "메가MGC커피 공식 메뉴 영양정보",
+      "url": "https://www.mega-mgccoffee.com/menu/menu.php?category=1&menu_category1=1&menu_category2=1",
+      "checked": "2026-12-08",
+      "note": "메뉴 상세의 컵용량·1회 제공량 기준. HOT/ICE는 컵용량과 레시피가 달라 카페인도 다르다."
+    },
+    {
+      "id": "compose",
+      "label": "컴포즈커피 공식 메뉴 영양성분 (2026 영양성분 공지)",
+      "url": "https://composecoffee.co.kr/notice",
+      "checked": "2026-12-08",
+      "note": "공식 메뉴 상세의 1회 제공량(591ml / 빅포즈 946ml) 기준."
+    },
+    {
+      "id": "paik",
+      "label": "빽다방 공식 메뉴 영양정보",
+      "url": "https://paikdabang.com/menu/menu_coffee/",
+      "checked": "2026-12-08",
+      "note": "메뉴별 컵용량과 카페인(mg)을 공식 페이지에서 직접 확인."
+    },
+    {
+      "id": "twosome",
+      "label": "투썸플레이스 공식 메뉴 영양정보",
+      "url": "https://www.twosome.co.kr/",
+      "checked": "2026-12-08",
+      "note": "블랙그라운드 원두 기준. 아로마노트 원두로 변경하면 R 200mg·L 300mg 수준으로 높아진다."
+    },
+    {
+      "id": "ediya",
+      "label": "이디야커피 공식 메뉴 영양정보",
+      "url": "https://www.ediya.com/",
+      "checked": "2026-12-08",
+      "note": "2023년 사이즈 개편 이후 기본은 L, 확대는 EX. 공식 표와 식약처 DB(100ml 기준)의 값이 소폭 다르다."
+    },
+    {
+      "id": "hollys",
+      "label": "할리스 공식 메뉴 영양정보",
+      "url": "https://m.hollys.co.kr/menu/menuView.do?idx=6&menuDiv=ESPRESSO",
+      "checked": "2026-12-08",
+      "note": "공식 페이지는 Regular(354ml) 수치만 표기한다. Grande/Venti는 용량 비례로 계산했다."
+    },
+    {
+      "id": "paulbassett",
+      "label": "폴바셋 공식 메뉴 영양정보",
+      "url": "https://www.baristapaulbassett.co.kr/menu/View.pb?cid1=A&dpid=PB184039",
+      "checked": "2026-12-08",
+      "note": "스탠다드 360ml 기준. 매장·원두에 따라 표기가 달라질 수 있다."
+    },
+    {
+      "id": "gongcha",
+      "label": "공차 공식 영양정보 (기본 레시피·컵 사이즈 기준)",
+      "url": "https://gong-cha.co.kr/brand/menu/product_nutrition",
+      "checked": "2026-12-08",
+      "note": "당도 0% 기본 레시피 기준. 펄·토핑 추가 시 카페인은 거의 변하지 않는다."
+    },
+    {
+      "id": "cocacola",
+      "label": "코카-콜라 코리아 / 코카-콜라음료 제품정보",
+      "url": "https://www.ccbk.co.kr/product/subIndex.jsp?select_code=806",
+      "checked": "2026-12-08",
+      "note": "조지아 크래프트는 470ml PET 기준 라벨 표기."
+    },
+    {
+      "id": "lotte",
+      "label": "롯데칠성음료 제품정보 (칸타타·레쓰비·핫식스·펩시)",
+      "url": "https://www.lottechilsung.co.kr/",
+      "checked": "2026-12-08",
+      "note": "제품 라벨의 총 카페인 표기와 유통 채널 상품정보를 대조했다."
+    },
+    {
+      "id": "mfds",
+      "label": "식품의약품안전처 카페인 함량 조사·식품영양성분 DB",
+      "url": "https://www.foodsafetykorea.go.kr/",
+      "checked": "2026-12-08",
+      "note": "액상커피·에너지음료 실측 조사값. 카페인 1일 섭취권고량(성인 400mg, 임산부 300mg, 어린이·청소년 2.5mg/kg)의 근거."
+    },
+    {
+      "id": "redbull",
+      "label": "레드불 코리아 공식 안내",
+      "url": "https://www.redbull.com/kr-ko/energydrink/questions/are-there-any-benefits-of-drinking-red-bull",
+      "checked": "2026-12-08",
+      "note": "250ml 1캔 카페인 62.5mg 공식 안내. 355ml는 같은 농도로 계산했다."
+    },
+    {
+      "id": "monster",
+      "label": "몬스터 에너지 공식 제품 정보",
+      "url": "https://www.monsterenergy.com/ko-kr/energy-drinks/monster-energy/",
+      "checked": "2026-12-08",
+      "note": "16 fl oz(473ml) 기준 100mg 표기. 국내 355ml·500ml는 유통 상품정보 기준."
+    },
+    {
+      "id": "dongail",
+      "label": "동아제약 박카스 제품 FAQ",
+      "url": "https://www.donga.co.kr/",
+      "checked": "2026-12-08",
+      "note": "박카스 1병당 카페인무수물 30mg (D·F 동일, 디카페 제외)."
+    },
+    {
+      "id": "guronsan",
+      "label": "동화약품 구론산 바몬드 제품정보",
+      "url": "https://www.dwhpharm.co.kr/",
+      "checked": "2026-12-08",
+      "note": "1병(150ml)당 카페인무수물 30mg."
+    },
+    {
+      "id": "tejawa",
+      "label": "동아오츠카 데자와 제품정보",
+      "url": "https://www.dongaotsuka.co.kr/",
+      "checked": "2026-12-08",
+      "note": "240ml 캔 55mg, 500ml 페트 115mg."
+    },
+    {
+      "id": "dongwon",
+      "label": "동원F&B 보성녹차 상품정보",
+      "url": "https://www.dongwonmall.com/product/detail.do?productId=000033563",
+      "checked": "2026-12-08",
+      "note": "공식 영양정보에 카페인 항목이 없다. 녹차 추출액 99.93% 제품의 통상 범위로 근사했다."
+    },
+    {
+      "id": "gs25",
+      "label": "GS25 유어스 더 진한 커피(스누피 커피) 라벨",
+      "url": "https://www.gs25.com/",
+      "checked": "2026-12-08",
+      "note": "500ml 1팩 240mg. 1회 제공량 표기는 200ml다."
+    }
+  ],
+  "items": [
+    {
+      "id": "starbucks-cafe-americano",
+      "brand": "스타벅스",
+      "brand_id": "starbucks",
+      "name": "카페 아메리카노",
+      "name_en": "Caffe Americano",
+      "category": "franchise",
+      "tags": [
+        "아메리카노",
+        "에스프레소",
+        "커피",
+        "스타벅스"
+      ],
+      "source_id": "starbucks",
+      "variants": [
+        {
+          "label": "Tall",
+          "volume_ml": 355,
+          "caffeine_mg": 150,
+          "confidence": "official"
+        },
+        {
+          "label": "Grande",
+          "volume_ml": 473,
+          "caffeine_mg": 225,
+          "confidence": "secondary",
+          "note": "샷 3개 기준 공식 앱 표기"
+        },
+        {
+          "label": "Venti",
+          "volume_ml": 591,
+          "caffeine_mg": 300,
+          "confidence": "secondary",
+          "note": "샷 4개 기준 공식 앱 표기"
+        }
+      ]
+    },
+    {
+      "id": "starbucks-iced-americano",
+      "brand": "스타벅스",
+      "brand_id": "starbucks",
+      "name": "아이스 카페 아메리카노",
+      "name_en": "Iced Caffe Americano",
+      "category": "franchise",
+      "tags": [
+        "아이스",
+        "아메리카노",
+        "커피",
+        "스타벅스"
+      ],
+      "source_id": "starbucks",
+      "variants": [
+        {
+          "label": "Tall",
+          "volume_ml": 355,
+          "caffeine_mg": 150,
+          "confidence": "official"
+        },
+        {
+          "label": "Grande",
+          "volume_ml": 473,
+          "caffeine_mg": 225,
+          "confidence": "secondary"
+        },
+        {
+          "label": "Venti",
+          "volume_ml": 591,
+          "caffeine_mg": 300,
+          "confidence": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "starbucks-cold-brew",
+      "brand": "스타벅스",
+      "brand_id": "starbucks",
+      "name": "콜드 브루",
+      "name_en": "Cold Brew",
+      "category": "franchise",
+      "tags": [
+        "콜드브루",
+        "커피",
+        "스타벅스"
+      ],
+      "source_id": "starbucks",
+      "variants": [
+        {
+          "label": "Tall",
+          "volume_ml": 355,
+          "caffeine_mg": 155,
+          "confidence": "official"
+        },
+        {
+          "label": "Grande",
+          "volume_ml": 473,
+          "caffeine_mg": 205,
+          "confidence": "secondary",
+          "note": "공식 앱 표기(용량 비례보다 낮게 책정)"
+        },
+        {
+          "label": "Venti",
+          "volume_ml": 591,
+          "caffeine_mg": 250,
+          "confidence": "secondary"
+        },
+        {
+          "label": "Trenta",
+          "volume_ml": 887,
+          "caffeine_mg": 360,
+          "confidence": "secondary",
+          "note": "공식 표기(트렌타)"
+        }
+      ]
+    },
+    {
+      "id": "starbucks-cafe-latte",
+      "brand": "스타벅스",
+      "brand_id": "starbucks",
+      "name": "카페 라떼",
+      "name_en": "Caffe Latte",
+      "category": "franchise",
+      "tags": [
+        "라떼",
+        "커피",
+        "스타벅스"
+      ],
+      "source_id": "starbucks",
+      "variants": [
+        {
+          "label": "Tall",
+          "volume_ml": 355,
+          "caffeine_mg": 75,
+          "confidence": "official"
+        },
+        {
+          "label": "Grande",
+          "volume_ml": 473,
+          "caffeine_mg": 150,
+          "confidence": "estimated",
+          "note": "샷 2개 기준 계산"
+        },
+        {
+          "label": "Venti",
+          "volume_ml": 591,
+          "caffeine_mg": 225,
+          "confidence": "estimated",
+          "note": "샷 3개 기준 계산"
+        }
+      ]
+    },
+    {
+      "id": "starbucks-cafe-mocha",
+      "brand": "스타벅스",
+      "brand_id": "starbucks",
+      "name": "카페 모카",
+      "name_en": "Caffe Mocha",
+      "category": "franchise",
+      "tags": [
+        "모카",
+        "초콜릿",
+        "커피",
+        "스타벅스"
+      ],
+      "source_id": "starbucks",
+      "variants": [
+        {
+          "label": "Tall",
+          "volume_ml": 355,
+          "caffeine_mg": 105,
+          "confidence": "official"
+        },
+        {
+          "label": "Grande",
+          "volume_ml": 473,
+          "caffeine_mg": 175,
+          "confidence": "estimated"
+        },
+        {
+          "label": "Venti",
+          "volume_ml": 591,
+          "caffeine_mg": 245,
+          "confidence": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "starbucks-dolce-latte",
+      "brand": "스타벅스",
+      "brand_id": "starbucks",
+      "name": "스타벅스 돌체 라떼",
+      "name_en": "Starbucks Dolce Latte",
+      "category": "franchise",
+      "tags": [
+        "라떼",
+        "달콤",
+        "커피",
+        "스타벅스"
+      ],
+      "source_id": "starbucks",
+      "variants": [
+        {
+          "label": "Tall",
+          "volume_ml": 355,
+          "caffeine_mg": 150,
+          "confidence": "official"
+        },
+        {
+          "label": "Grande",
+          "volume_ml": 473,
+          "caffeine_mg": 225,
+          "confidence": "estimated"
+        },
+        {
+          "label": "Venti",
+          "volume_ml": 591,
+          "caffeine_mg": 300,
+          "confidence": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "starbucks-jeju-matcha-latte",
+      "brand": "스타벅스",
+      "brand_id": "starbucks",
+      "name": "제주 말차 라떼",
+      "name_en": "Jeju Matcha Latte",
+      "category": "franchise",
+      "tags": [
+        "말차",
+        "녹차",
+        "라떼",
+        "스타벅스"
+      ],
+      "source_id": "starbucks",
+      "variants": [
+        {
+          "label": "Tall",
+          "volume_ml": 355,
+          "caffeine_mg": 80,
+          "confidence": "official"
+        },
+        {
+          "label": "Grande",
+          "volume_ml": 473,
+          "caffeine_mg": 110,
+          "confidence": "estimated"
+        },
+        {
+          "label": "Venti",
+          "volume_ml": 591,
+          "caffeine_mg": 140,
+          "confidence": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "starbucks-decaf-americano",
+      "brand": "스타벅스",
+      "brand_id": "starbucks",
+      "name": "디카페인 카페 아메리카노",
+      "name_en": "Decaf Caffe Americano",
+      "category": "franchise",
+      "tags": [
+        "디카페인",
+        "아메리카노",
+        "스타벅스"
+      ],
+      "source_id": "starbucks",
+      "variants": [
+        {
+          "label": "Tall",
+          "volume_ml": 355,
+          "caffeine_mg": 10,
+          "confidence": "secondary"
+        },
+        {
+          "label": "Grande",
+          "volume_ml": 473,
+          "caffeine_mg": 15,
+          "confidence": "secondary"
+        },
+        {
+          "label": "Venti",
+          "volume_ml": 591,
+          "caffeine_mg": 20,
+          "confidence": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "starbucks-flat-white",
+      "brand": "스타벅스",
+      "brand_id": "starbucks",
+      "name": "플랫 화이트",
+      "name_en": "Flat White",
+      "category": "franchise",
+      "tags": [
+        "라떼",
+        "커피",
+        "스타벅스"
+      ],
+      "source_id": "starbucks",
+      "variants": [
+        {
+          "label": "Tall",
+          "volume_ml": 355,
+          "caffeine_mg": 130,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "mega-americano",
+      "brand": "메가MGC커피",
+      "brand_id": "mega",
+      "name": "아메리카노",
+      "name_en": "Americano",
+      "category": "franchise",
+      "tags": [
+        "아메리카노",
+        "대용량",
+        "커피",
+        "메가커피"
+      ],
+      "source_id": "mega",
+      "variants": [
+        {
+          "label": "HOT (591ml)",
+          "volume_ml": 591,
+          "caffeine_mg": 236.0,
+          "confidence": "official"
+        },
+        {
+          "label": "ICE (710ml)",
+          "volume_ml": 710,
+          "caffeine_mg": 199.7,
+          "confidence": "secondary",
+          "note": "같은 2샷·물 비중 차이로 아이스가 낮게 표기된다"
+        }
+      ]
+    },
+    {
+      "id": "mega-megalicano",
+      "brand": "메가MGC커피",
+      "brand_id": "mega",
+      "name": "메가리카노",
+      "name_en": "32oz Americano",
+      "category": "franchise",
+      "tags": [
+        "아메리카노",
+        "초대용량",
+        "커피",
+        "메가커피"
+      ],
+      "source_id": "mega",
+      "variants": [
+        {
+          "label": "946ml",
+          "volume_ml": 946,
+          "caffeine_mg": 354.0,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "mega-cafe-latte",
+      "brand": "메가MGC커피",
+      "brand_id": "mega",
+      "name": "카페라떼",
+      "name_en": "Caffe Latte",
+      "category": "franchise",
+      "tags": [
+        "라떼",
+        "커피",
+        "메가커피"
+      ],
+      "source_id": "mega",
+      "variants": [
+        {
+          "label": "HOT (591ml)",
+          "volume_ml": 591,
+          "caffeine_mg": 236.0,
+          "confidence": "official"
+        },
+        {
+          "label": "ICE (710ml)",
+          "volume_ml": 710,
+          "caffeine_mg": 236.0,
+          "confidence": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "mega-vanilla-latte",
+      "brand": "메가MGC커피",
+      "brand_id": "mega",
+      "name": "바닐라라떼",
+      "name_en": "Vanilla Latte",
+      "category": "franchise",
+      "tags": [
+        "라떼",
+        "바닐라",
+        "달콤",
+        "메가커피"
+      ],
+      "source_id": "mega",
+      "variants": [
+        {
+          "label": "HOT (591ml)",
+          "volume_ml": 591,
+          "caffeine_mg": 236.0,
+          "confidence": "official"
+        },
+        {
+          "label": "ICE (710ml)",
+          "volume_ml": 710,
+          "caffeine_mg": 236.0,
+          "confidence": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "mega-cold-brew",
+      "brand": "메가MGC커피",
+      "brand_id": "mega",
+      "name": "콜드브루 오리지널",
+      "name_en": "Cold Brew Original",
+      "category": "franchise",
+      "tags": [
+        "콜드브루",
+        "커피",
+        "메가커피"
+      ],
+      "source_id": "mega",
+      "variants": [
+        {
+          "label": "HOT (591ml)",
+          "volume_ml": 591,
+          "caffeine_mg": 217.0,
+          "confidence": "official"
+        },
+        {
+          "label": "ICE (591ml)",
+          "volume_ml": 591,
+          "caffeine_mg": 156.4,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "mega-decaf-hazelnut-americano",
+      "brand": "메가MGC커피",
+      "brand_id": "mega",
+      "name": "디카페인 헤이즐넛 아메리카노",
+      "name_en": "Decaf Hazelnut Americano",
+      "category": "franchise",
+      "tags": [
+        "디카페인",
+        "아메리카노",
+        "메가커피"
+      ],
+      "source_id": "mega",
+      "variants": [
+        {
+          "label": "HOT (591ml)",
+          "volume_ml": 591,
+          "caffeine_mg": 7.8,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "compose-americano",
+      "brand": "컴포즈커피",
+      "brand_id": "compose",
+      "name": "아메리카노",
+      "name_en": "Americano",
+      "category": "franchise",
+      "tags": [
+        "아메리카노",
+        "가성비",
+        "커피",
+        "컴포즈"
+      ],
+      "source_id": "compose",
+      "variants": [
+        {
+          "label": "기본 (591ml)",
+          "volume_ml": 591,
+          "caffeine_mg": 185.81,
+          "confidence": "official"
+        },
+        {
+          "label": "빅포즈 (946ml)",
+          "volume_ml": 946,
+          "caffeine_mg": 371.62,
+          "confidence": "official",
+          "note": "샷 2배 레시피"
+        }
+      ]
+    },
+    {
+      "id": "compose-cafe-latte",
+      "brand": "컴포즈커피",
+      "brand_id": "compose",
+      "name": "카페라떼",
+      "name_en": "Caffe Latte",
+      "category": "franchise",
+      "tags": [
+        "라떼",
+        "커피",
+        "컴포즈"
+      ],
+      "source_id": "compose",
+      "variants": [
+        {
+          "label": "ICE (591ml)",
+          "volume_ml": 591,
+          "caffeine_mg": 247.75,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "compose-decaf-americano",
+      "brand": "컴포즈커피",
+      "brand_id": "compose",
+      "name": "디카페인 아메리카노",
+      "name_en": "Decaf Americano",
+      "category": "franchise",
+      "tags": [
+        "디카페인",
+        "아메리카노",
+        "컴포즈"
+      ],
+      "source_id": "compose",
+      "variants": [
+        {
+          "label": "ICE (591ml)",
+          "volume_ml": 591,
+          "caffeine_mg": 9.16,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "paik-americano",
+      "brand": "빽다방",
+      "brand_id": "paik",
+      "name": "아메리카노",
+      "name_en": "Americano",
+      "category": "franchise",
+      "tags": [
+        "아메리카노",
+        "가성비",
+        "커피",
+        "빽다방"
+      ],
+      "source_id": "paik",
+      "variants": [
+        {
+          "label": "HOT (510ml)",
+          "volume_ml": 510,
+          "caffeine_mg": 197,
+          "confidence": "official"
+        },
+        {
+          "label": "ICED (660ml)",
+          "volume_ml": 660,
+          "caffeine_mg": 166,
+          "confidence": "official"
+        },
+        {
+          "label": "빽사이즈 (990ml)",
+          "volume_ml": 990,
+          "caffeine_mg": 293,
+          "confidence": "official",
+          "note": "에스프레소 4샷"
+        }
+      ]
+    },
+    {
+      "id": "paik-vanilla-latte",
+      "brand": "빽다방",
+      "brand_id": "paik",
+      "name": "바닐라라떼",
+      "name_en": "Vanilla Latte",
+      "category": "franchise",
+      "tags": [
+        "라떼",
+        "바닐라",
+        "빽다방"
+      ],
+      "source_id": "paik",
+      "variants": [
+        {
+          "label": "ICED (660ml)",
+          "volume_ml": 660,
+          "caffeine_mg": 156,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "paik-original-mix-coffee",
+      "brand": "빽다방",
+      "brand_id": "paik",
+      "name": "원조커피",
+      "name_en": "Original Mixed Coffee",
+      "category": "franchise",
+      "tags": [
+        "믹스커피",
+        "달콤",
+        "빽다방"
+      ],
+      "source_id": "paik",
+      "variants": [
+        {
+          "label": "HOT (510ml)",
+          "volume_ml": 510,
+          "caffeine_mg": 345,
+          "confidence": "official"
+        },
+        {
+          "label": "ICED (660ml)",
+          "volume_ml": 660,
+          "caffeine_mg": 346,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "paik-deep-cream-latte",
+      "brand": "빽다방",
+      "brand_id": "paik",
+      "name": "시그니처 딥크림라떼",
+      "name_en": "Signature Deep Cream Latte",
+      "category": "franchise",
+      "tags": [
+        "라떼",
+        "크림",
+        "빽다방"
+      ],
+      "source_id": "paik",
+      "variants": [
+        {
+          "label": "스몰 (440ml)",
+          "volume_ml": 440,
+          "caffeine_mg": 116.1,
+          "confidence": "official"
+        },
+        {
+          "label": "HOT (510ml)",
+          "volume_ml": 510,
+          "caffeine_mg": 293.6,
+          "confidence": "official"
+        },
+        {
+          "label": "ICED (660ml)",
+          "volume_ml": 660,
+          "caffeine_mg": 193.4,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "paik-honey-americano",
+      "brand": "빽다방",
+      "brand_id": "paik",
+      "name": "꿀아메리카노",
+      "name_en": "Honey Americano",
+      "category": "franchise",
+      "tags": [
+        "아메리카노",
+        "꿀",
+        "빽다방"
+      ],
+      "source_id": "paik",
+      "variants": [
+        {
+          "label": "HOT (510ml)",
+          "volume_ml": 510,
+          "caffeine_mg": 175,
+          "confidence": "official"
+        },
+        {
+          "label": "ICED (660ml)",
+          "volume_ml": 660,
+          "caffeine_mg": 161,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "paik-hazelnut-americano",
+      "brand": "빽다방",
+      "brand_id": "paik",
+      "name": "헤이즐넛아메리카노",
+      "name_en": "Hazelnut Americano",
+      "category": "franchise",
+      "tags": [
+        "아메리카노",
+        "헤이즐넛",
+        "빽다방"
+      ],
+      "source_id": "paik",
+      "variants": [
+        {
+          "label": "HOT (510ml)",
+          "volume_ml": 510,
+          "caffeine_mg": 190,
+          "confidence": "official"
+        },
+        {
+          "label": "ICED (660ml)",
+          "volume_ml": 660,
+          "caffeine_mg": 166,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "paik-ah-shot-chu",
+      "brand": "빽다방",
+      "brand_id": "paik",
+      "name": "아이스티 샷추가 (아샷추)",
+      "name_en": "Peach Iced Tea with Espresso",
+      "category": "franchise",
+      "tags": [
+        "아이스티",
+        "복숭아",
+        "빽다방"
+      ],
+      "source_id": "paik",
+      "variants": [
+        {
+          "label": "ICED (660ml)",
+          "volume_ml": 660,
+          "caffeine_mg": 100,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "twosome-americano",
+      "brand": "투썸플레이스",
+      "brand_id": "twosome",
+      "name": "아메리카노",
+      "name_en": "Americano",
+      "category": "franchise",
+      "tags": [
+        "아메리카노",
+        "커피",
+        "투썸"
+      ],
+      "source_id": "twosome",
+      "variants": [
+        {
+          "label": "HOT R (355ml)",
+          "volume_ml": 355,
+          "caffeine_mg": 186,
+          "confidence": "official"
+        },
+        {
+          "label": "HOT L (473ml)",
+          "volume_ml": 473,
+          "caffeine_mg": 279,
+          "confidence": "official"
+        },
+        {
+          "label": "ICE R (414ml)",
+          "volume_ml": 414,
+          "caffeine_mg": 186,
+          "confidence": "official"
+        },
+        {
+          "label": "ICE Max (591ml)",
+          "volume_ml": 591,
+          "caffeine_mg": 372,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "ediya-americano",
+      "brand": "이디야커피",
+      "brand_id": "ediya",
+      "name": "카페 아메리카노",
+      "name_en": "Caffe Americano",
+      "category": "franchise",
+      "tags": [
+        "아메리카노",
+        "커피",
+        "이디야"
+      ],
+      "source_id": "ediya",
+      "variants": [
+        {
+          "label": "L (532ml)",
+          "volume_ml": 532,
+          "caffeine_mg": 232,
+          "confidence": "official"
+        },
+        {
+          "label": "EX (709ml)",
+          "volume_ml": 709,
+          "caffeine_mg": 348,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "ediya-cold-brew",
+      "brand": "이디야커피",
+      "brand_id": "ediya",
+      "name": "콜드브루 아메리카노",
+      "name_en": "Cold Brew Americano",
+      "category": "franchise",
+      "tags": [
+        "콜드브루",
+        "커피",
+        "이디야"
+      ],
+      "source_id": "ediya",
+      "variants": [
+        {
+          "label": "L (532ml)",
+          "volume_ml": 532,
+          "caffeine_mg": 104,
+          "confidence": "official"
+        },
+        {
+          "label": "EX (709ml)",
+          "volume_ml": 709,
+          "caffeine_mg": 155,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "ediya-cafe-latte",
+      "brand": "이디야커피",
+      "brand_id": "ediya",
+      "name": "카페라떼",
+      "name_en": "Caffe Latte",
+      "category": "franchise",
+      "tags": [
+        "라떼",
+        "커피",
+        "이디야"
+      ],
+      "source_id": "ediya",
+      "variants": [
+        {
+          "label": "L (532ml)",
+          "volume_ml": 532,
+          "caffeine_mg": 232,
+          "confidence": "official"
+        },
+        {
+          "label": "EX (709ml)",
+          "volume_ml": 709,
+          "caffeine_mg": 348,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "hollys-americano",
+      "brand": "할리스",
+      "brand_id": "hollys",
+      "name": "아메리카노",
+      "name_en": "Caffe Americano",
+      "category": "franchise",
+      "tags": [
+        "아메리카노",
+        "커피",
+        "할리스"
+      ],
+      "source_id": "hollys",
+      "variants": [
+        {
+          "label": "Regular (354ml)",
+          "volume_ml": 354,
+          "caffeine_mg": 114,
+          "confidence": "official"
+        },
+        {
+          "label": "Grande (472ml)",
+          "volume_ml": 472,
+          "caffeine_mg": 152,
+          "confidence": "estimated",
+          "note": "공식 표기 없음 · 용량 비례"
+        },
+        {
+          "label": "Venti (591ml)",
+          "volume_ml": 591,
+          "caffeine_mg": 190,
+          "confidence": "estimated",
+          "note": "공식 표기 없음 · 용량 비례"
+        }
+      ]
+    },
+    {
+      "id": "paulbassett-americano",
+      "brand": "폴바셋",
+      "brand_id": "paulbassett",
+      "name": "아메리카노",
+      "name_en": "Americano",
+      "category": "franchise",
+      "tags": [
+        "아메리카노",
+        "커피",
+        "폴바셋"
+      ],
+      "source_id": "paulbassett",
+      "variants": [
+        {
+          "label": "Standard (360ml)",
+          "volume_ml": 360,
+          "caffeine_mg": 160,
+          "confidence": "official"
+        },
+        {
+          "label": "Grand (460ml)",
+          "volume_ml": 460,
+          "caffeine_mg": 225,
+          "confidence": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "gongcha-black-milk-tea",
+      "brand": "공차",
+      "brand_id": "gongcha",
+      "name": "블랙 밀크티",
+      "name_en": "Black Milk Tea",
+      "category": "franchise",
+      "tags": [
+        "밀크티",
+        "홍차",
+        "공차"
+      ],
+      "source_id": "gongcha",
+      "variants": [
+        {
+          "label": "ICED L (473ml)",
+          "volume_ml": 473,
+          "caffeine_mg": 128,
+          "confidence": "official"
+        },
+        {
+          "label": "ICED J (651ml)",
+          "volume_ml": 651,
+          "caffeine_mg": 163,
+          "confidence": "official"
+        },
+        {
+          "label": "HOT L (414ml)",
+          "volume_ml": 414,
+          "caffeine_mg": 106,
+          "confidence": "official"
+        },
+        {
+          "label": "HOT J (473ml)",
+          "volume_ml": 473,
+          "caffeine_mg": 121,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "gongcha-taro-milk-tea",
+      "brand": "공차",
+      "brand_id": "gongcha",
+      "name": "타로 밀크티",
+      "name_en": "Taro Milk Tea",
+      "category": "franchise",
+      "tags": [
+        "밀크티",
+        "타로",
+        "공차",
+        "카페인없음"
+      ],
+      "source_id": "gongcha",
+      "variants": [
+        {
+          "label": "ICED L (473ml)",
+          "volume_ml": 473,
+          "caffeine_mg": 0,
+          "confidence": "official"
+        },
+        {
+          "label": "ICED J (651ml)",
+          "volume_ml": 651,
+          "caffeine_mg": 0,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "cantata-americano",
+      "brand": "칸타타",
+      "brand_id": "cantata",
+      "name": "스위트 아메리카노",
+      "name_en": "Cantata Sweet Americano",
+      "category": "rtd",
+      "tags": [
+        "캔커피",
+        "아메리카노",
+        "편의점",
+        "칸타타"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "275ml",
+          "volume_ml": 275,
+          "caffeine_mg": 112,
+          "confidence": "label"
+        },
+        {
+          "label": "390ml",
+          "volume_ml": 390,
+          "caffeine_mg": 176,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "cantata-cafe-latte",
+      "brand": "칸타타",
+      "brand_id": "cantata",
+      "name": "프리미엄 카페라떼",
+      "name_en": "Cantata Premium Cafe Latte",
+      "category": "rtd",
+      "tags": [
+        "캔커피",
+        "라떼",
+        "편의점",
+        "칸타타"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "390ml",
+          "volume_ml": 390,
+          "caffeine_mg": 222,
+          "confidence": "mfds"
+        }
+      ]
+    },
+    {
+      "id": "georgia-craft-black",
+      "brand": "조지아",
+      "brand_id": "georgia",
+      "name": "크래프트 블랙",
+      "name_en": "Georgia Craft Black",
+      "category": "rtd",
+      "tags": [
+        "페트커피",
+        "블랙",
+        "편의점",
+        "조지아"
+      ],
+      "source_id": "cocacola",
+      "variants": [
+        {
+          "label": "470ml",
+          "volume_ml": 470,
+          "caffeine_mg": 188,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "georgia-craft-latte",
+      "brand": "조지아",
+      "brand_id": "georgia",
+      "name": "크래프트 라떼",
+      "name_en": "Georgia Craft Latte",
+      "category": "rtd",
+      "tags": [
+        "페트커피",
+        "라떼",
+        "편의점",
+        "조지아"
+      ],
+      "source_id": "cocacola",
+      "variants": [
+        {
+          "label": "470ml",
+          "volume_ml": 470,
+          "caffeine_mg": 229,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "georgia-craft-coldbrew",
+      "brand": "조지아",
+      "brand_id": "georgia",
+      "name": "크래프트 콜드브루 블랙",
+      "name_en": "Georgia Craft Cold Brew Black",
+      "category": "rtd",
+      "tags": [
+        "콜드브루",
+        "페트커피",
+        "편의점",
+        "조지아",
+        "고카페인"
+      ],
+      "source_id": "cocacola",
+      "variants": [
+        {
+          "label": "470ml",
+          "volume_ml": 470,
+          "caffeine_mg": 333,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "georgia-gotica-vintage-black",
+      "brand": "조지아",
+      "brand_id": "georgia",
+      "name": "고티카 빈티지 블랙",
+      "name_en": "Gotica Vintage Black",
+      "category": "rtd",
+      "tags": [
+        "캔커피",
+        "블랙",
+        "편의점",
+        "조지아"
+      ],
+      "source_id": "cocacola",
+      "variants": [
+        {
+          "label": "270ml",
+          "volume_ml": 270,
+          "caffeine_mg": 119,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "letsbe-mild",
+      "brand": "레쓰비",
+      "brand_id": "letsbe",
+      "name": "마일드 커피",
+      "name_en": "LetsBe Mild Coffee",
+      "category": "rtd",
+      "tags": [
+        "캔커피",
+        "믹스",
+        "편의점",
+        "레쓰비"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "175ml",
+          "volume_ml": 175,
+          "caffeine_mg": 81.5,
+          "confidence": "mfds"
+        },
+        {
+          "label": "240ml",
+          "volume_ml": 240,
+          "caffeine_mg": 115,
+          "confidence": "mfds"
+        }
+      ]
+    },
+    {
+      "id": "maxim-top-sweet-americano",
+      "brand": "맥심 T.O.P",
+      "brand_id": "maxim",
+      "name": "스위트 아메리카노",
+      "name_en": "Maxim T.O.P Sweet Americano",
+      "category": "rtd",
+      "tags": [
+        "캔커피",
+        "아메리카노",
+        "편의점",
+        "맥심"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "200ml",
+          "volume_ml": 200,
+          "caffeine_mg": 85,
+          "confidence": "mfds"
+        },
+        {
+          "label": "275ml",
+          "volume_ml": 275,
+          "caffeine_mg": 98,
+          "confidence": "label"
+        },
+        {
+          "label": "380ml",
+          "volume_ml": 380,
+          "caffeine_mg": 136,
+          "confidence": "estimated",
+          "note": "공식 표기 없음 · 용량 비례"
+        }
+      ]
+    },
+    {
+      "id": "maxim-top-master-latte",
+      "brand": "맥심 T.O.P",
+      "brand_id": "maxim",
+      "name": "마스터 라떼",
+      "name_en": "Maxim T.O.P Master Latte",
+      "category": "rtd",
+      "tags": [
+        "캔커피",
+        "라떼",
+        "편의점",
+        "맥심"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "200ml",
+          "volume_ml": 200,
+          "caffeine_mg": 85,
+          "confidence": "mfds"
+        },
+        {
+          "label": "275ml",
+          "volume_ml": 275,
+          "caffeine_mg": 94,
+          "confidence": "label"
+        },
+        {
+          "label": "380ml",
+          "volume_ml": 380,
+          "caffeine_mg": 130,
+          "confidence": "estimated",
+          "note": "공식 표기 없음 · 용량 비례"
+        }
+      ]
+    },
+    {
+      "id": "baristarules-espresso-latte",
+      "brand": "바리스타룰스",
+      "brand_id": "baristarules",
+      "name": "에스프레소 라떼",
+      "name_en": "Barista Rules Espresso Latte",
+      "category": "rtd",
+      "tags": [
+        "컵커피",
+        "라떼",
+        "편의점",
+        "매일유업"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "250ml",
+          "volume_ml": 250,
+          "caffeine_mg": 112,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "baristarules-flannel-latte",
+      "brand": "바리스타룰스",
+      "brand_id": "baristarules",
+      "name": "플라넬 드립라떼",
+      "name_en": "Barista Rules Flannel Drip Latte",
+      "category": "rtd",
+      "tags": [
+        "컵커피",
+        "라떼",
+        "편의점",
+        "매일유업"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "325ml",
+          "volume_ml": 325,
+          "caffeine_mg": 145,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "starbucks-rtd-doubleshot",
+      "brand": "스타벅스 RTD",
+      "brand_id": "starbucks-rtd",
+      "name": "더블샷 에스프레소 & 크림",
+      "name_en": "Doubleshot Espresso & Cream",
+      "category": "rtd",
+      "tags": [
+        "캔커피",
+        "더블샷",
+        "편의점"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "200ml",
+          "volume_ml": 200,
+          "caffeine_mg": 103,
+          "confidence": "secondary"
+        },
+        {
+          "label": "275ml",
+          "volume_ml": 275,
+          "caffeine_mg": 142,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "starbucks-rtd-pike-place",
+      "brand": "스타벅스 RTD",
+      "brand_id": "starbucks-rtd",
+      "name": "파이크 플레이스 로스트 블랙커피",
+      "name_en": "Pike Place Roast Black",
+      "category": "rtd",
+      "tags": [
+        "캔커피",
+        "블랙",
+        "편의점"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "200ml",
+          "volume_ml": 200,
+          "caffeine_mg": 107,
+          "confidence": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "users-deep-coffee",
+      "brand": "유어스(GS25)",
+      "brand_id": "gs25",
+      "name": "더 진한 커피 (스누피 커피)",
+      "name_en": "UYouS Deep Coffee",
+      "category": "rtd",
+      "tags": [
+        "커피우유",
+        "편의점",
+        "GS25",
+        "고카페인"
+      ],
+      "source_id": "gs25",
+      "variants": [
+        {
+          "label": "500ml",
+          "volume_ml": 500,
+          "caffeine_mg": 240,
+          "confidence": "label",
+          "note": "1회 제공량 표기는 200ml"
+        }
+      ]
+    },
+    {
+      "id": "hot6-original",
+      "brand": "핫식스",
+      "brand_id": "hot6",
+      "name": "핫식스 오리지널",
+      "name_en": "Hot6 Original",
+      "category": "energy",
+      "tags": [
+        "에너지드링크",
+        "핫식스"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "250ml",
+          "volume_ml": 250,
+          "caffeine_mg": 60,
+          "confidence": "label"
+        },
+        {
+          "label": "355ml",
+          "volume_ml": 355,
+          "caffeine_mg": 86,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "hot6-zero",
+      "brand": "핫식스",
+      "brand_id": "hot6",
+      "name": "핫식스 제로",
+      "name_en": "Hot6 Zero",
+      "category": "energy",
+      "tags": [
+        "에너지드링크",
+        "제로",
+        "핫식스"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "250ml",
+          "volume_ml": 250,
+          "caffeine_mg": 70,
+          "confidence": "label"
+        },
+        {
+          "label": "355ml",
+          "volume_ml": 355,
+          "caffeine_mg": 100,
+          "confidence": "estimated",
+          "note": "제로 라인은 용량별 표기가 제각각 · 250ml 농도 기준"
+        }
+      ]
+    },
+    {
+      "id": "hot6-theking",
+      "brand": "핫식스",
+      "brand_id": "hot6",
+      "name": "핫식스 더킹",
+      "name_en": "Hot6 The King",
+      "category": "energy",
+      "tags": [
+        "에너지드링크",
+        "대용량",
+        "핫식스"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "355ml",
+          "volume_ml": 355,
+          "caffeine_mg": 100,
+          "confidence": "label"
+        },
+        {
+          "label": "500ml",
+          "volume_ml": 500,
+          "caffeine_mg": 200,
+          "confidence": "estimated",
+          "note": "더킹 500ml는 카페인 2배 표기(2025년 출시)"
+        }
+      ]
+    },
+    {
+      "id": "monster-energy",
+      "brand": "몬스터 에너지",
+      "brand_id": "monster",
+      "name": "몬스터 에너지",
+      "name_en": "Monster Energy",
+      "category": "energy",
+      "tags": [
+        "에너지드링크",
+        "몬스터"
+      ],
+      "source_id": "monster",
+      "variants": [
+        {
+          "label": "355ml",
+          "volume_ml": 355,
+          "caffeine_mg": 100,
+          "confidence": "label"
+        },
+        {
+          "label": "500ml",
+          "volume_ml": 500,
+          "caffeine_mg": 140,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "redbull-original",
+      "brand": "레드불",
+      "brand_id": "redbull",
+      "name": "레드불 에너지 드링크",
+      "name_en": "Red Bull Energy Drink",
+      "category": "energy",
+      "tags": [
+        "에너지드링크",
+        "레드불"
+      ],
+      "source_id": "redbull",
+      "variants": [
+        {
+          "label": "250ml",
+          "volume_ml": 250,
+          "caffeine_mg": 62.5,
+          "confidence": "official"
+        },
+        {
+          "label": "355ml",
+          "volume_ml": 355,
+          "caffeine_mg": 89,
+          "confidence": "estimated",
+          "note": "250ml 농도(0.25mg/ml) 기준 계산"
+        }
+      ]
+    },
+    {
+      "id": "bacchus-d",
+      "brand": "박카스",
+      "brand_id": "bacchus",
+      "name": "박카스 D",
+      "name_en": "Bacchus D",
+      "category": "energy",
+      "tags": [
+        "자양강장제",
+        "약국",
+        "박카스"
+      ],
+      "source_id": "dongail",
+      "variants": [
+        {
+          "label": "100ml",
+          "volume_ml": 100,
+          "caffeine_mg": 30,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "bacchus-f",
+      "brand": "박카스",
+      "brand_id": "bacchus",
+      "name": "박카스 F",
+      "name_en": "Bacchus F",
+      "category": "energy",
+      "tags": [
+        "자양강장제",
+        "편의점",
+        "박카스"
+      ],
+      "source_id": "dongail",
+      "variants": [
+        {
+          "label": "120ml",
+          "volume_ml": 120,
+          "caffeine_mg": 30,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "bacchus-decaf",
+      "brand": "박카스",
+      "brand_id": "bacchus",
+      "name": "박카스 디카페",
+      "name_en": "Bacchus Decaf",
+      "category": "energy",
+      "tags": [
+        "자양강장제",
+        "디카페인",
+        "박카스",
+        "카페인없음"
+      ],
+      "source_id": "dongail",
+      "variants": [
+        {
+          "label": "120ml",
+          "volume_ml": 120,
+          "caffeine_mg": 0,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "guronsan-bamond",
+      "brand": "구론산",
+      "brand_id": "guronsan",
+      "name": "구론산 바몬드",
+      "name_en": "Guronsan Bamond",
+      "category": "energy",
+      "tags": [
+        "자양강장제",
+        "약국",
+        "구론산"
+      ],
+      "source_id": "guronsan",
+      "variants": [
+        {
+          "label": "150ml",
+          "volume_ml": 150,
+          "caffeine_mg": 30,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "tejawa-royal-milk-tea",
+      "brand": "데자와",
+      "brand_id": "tejawa",
+      "name": "로얄 밀크티",
+      "name_en": "Tejawa Royal Milk Tea",
+      "category": "tea_soda",
+      "tags": [
+        "밀크티",
+        "홍차",
+        "데자와"
+      ],
+      "source_id": "tejawa",
+      "variants": [
+        {
+          "label": "240ml",
+          "volume_ml": 240,
+          "caffeine_mg": 55,
+          "confidence": "official"
+        },
+        {
+          "label": "500ml",
+          "volume_ml": 500,
+          "caffeine_mg": 115,
+          "confidence": "official"
+        }
+      ]
+    },
+    {
+      "id": "bosung-green-tea",
+      "brand": "동원",
+      "brand_id": "dongwon",
+      "name": "보성녹차",
+      "name_en": "Bosung Green Tea",
+      "category": "tea_soda",
+      "tags": [
+        "녹차",
+        "차",
+        "동원"
+      ],
+      "source_id": "dongwon",
+      "variants": [
+        {
+          "label": "500ml",
+          "volume_ml": 500,
+          "caffeine_mg": 30,
+          "confidence": "estimated",
+          "note": "공식 카페인 표기 없음 · 녹차 음료 통상 농도(0.06mg/ml)로 근사"
+        }
+      ]
+    },
+    {
+      "id": "coca-cola",
+      "brand": "코카콜라",
+      "brand_id": "cocacola",
+      "name": "코카-콜라",
+      "name_en": "Coca-Cola",
+      "category": "tea_soda",
+      "tags": [
+        "탄산",
+        "콜라",
+        "코카콜라"
+      ],
+      "source_id": "cocacola",
+      "variants": [
+        {
+          "label": "250ml",
+          "volume_ml": 250,
+          "caffeine_mg": 23,
+          "confidence": "mfds"
+        },
+        {
+          "label": "355ml",
+          "volume_ml": 355,
+          "caffeine_mg": 34,
+          "confidence": "label"
+        },
+        {
+          "label": "500ml",
+          "volume_ml": 500,
+          "caffeine_mg": 46,
+          "confidence": "estimated",
+          "note": "250ml·355ml 표기 농도 기준"
+        }
+      ]
+    },
+    {
+      "id": "pepsi-zero-lime",
+      "brand": "펩시",
+      "brand_id": "pepsi",
+      "name": "펩시 제로슈거 라임향",
+      "name_en": "Pepsi Zero Sugar Lime",
+      "category": "tea_soda",
+      "tags": [
+        "탄산",
+        "콜라",
+        "제로",
+        "펩시"
+      ],
+      "source_id": "lotte",
+      "variants": [
+        {
+          "label": "355ml",
+          "volume_ml": 355,
+          "caffeine_mg": 42.6,
+          "confidence": "estimated",
+          "note": "500ml 60mg 표기 농도 기준"
+        },
+        {
+          "label": "500ml",
+          "volume_ml": 500,
+          "caffeine_mg": 60,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "mountain-dew",
+      "brand": "마운틴듀",
+      "brand_id": "mountaindew",
+      "name": "마운틴듀",
+      "name_en": "Mountain Dew",
+      "category": "tea_soda",
+      "tags": [
+        "탄산",
+        "에너지",
+        "마운틴듀"
+      ],
+      "source_id": "cocacola",
+      "variants": [
+        {
+          "label": "250ml",
+          "volume_ml": 250,
+          "caffeine_mg": 38,
+          "confidence": "estimated",
+          "note": "355ml 54mg 표기 농도 기준"
+        },
+        {
+          "label": "355ml",
+          "volume_ml": 355,
+          "caffeine_mg": 54,
+          "confidence": "label"
+        }
+      ]
+    },
+    {
+      "id": "generic-espresso-shot",
+      "brand": "기준값",
+      "brand_id": "generic",
+      "name": "에스프레소 1샷",
+      "name_en": "Espresso Shot",
+      "category": "etc",
+      "tags": [
+        "에스프레소",
+        "기준값"
+      ],
+      "source_id": "mfds",
+      "variants": [
+        {
+          "label": "1샷 (30ml)",
+          "volume_ml": 30,
+          "caffeine_mg": 75,
+          "confidence": "mfds"
+        }
+      ]
+    },
+    {
+      "id": "generic-mix-coffee",
+      "brand": "기준값",
+      "brand_id": "generic",
+      "name": "커피믹스 1봉",
+      "name_en": "Instant Mix Coffee",
+      "category": "etc",
+      "tags": [
+        "믹스커피",
+        "기준값"
+      ],
+      "source_id": "mfds",
+      "variants": [
+        {
+          "label": "1봉 (12g)",
+          "volume_ml": 12,
+          "caffeine_mg": 69,
+          "confidence": "mfds",
+          "note": "고형 12g 기준(식약처 커피믹스 1봉 카페인 69mg)"
+        }
+      ]
+    }
+  ]
+}
