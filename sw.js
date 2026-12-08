@@ -6,7 +6,7 @@
  * • 캐시 버전을 올리면 이전 캐시는 activate 에서 지운다.
  * • 바코드 조회(Open Food Facts)는 캐시하지 않는다. 항상 최신 제품 정보를 쓴다.
  */
-const VERSION = 'chno-crash-v1';
+const VERSION = 'chno-crash-v2';
 const SHELL = [
   './',
   './index.html',
