@@ -12,6 +12,22 @@
   var C = window.CHNOCrash;
   var Scan = window.CHNOScan;
 
+  /* ── PWA 설치 프롬프트 ───────────────────────────────────────
+     크롬이 "설치 가능" 시점에 보내는 beforeinstallprompt 를 그대로 잡아 둔다.
+     event.preventDefault() 를 부르지 않으므로 크롬 자동 설치 배너는 계속 뜨고,
+     앱 설치 버튼을 누르면 같은 프롬프트를 그때 바로 띄운다. */
+  var deferredInstallPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', function (event) {
+    deferredInstallPrompt = event;
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferredInstallPrompt = null;
+    var installedBtn = document.getElementById('btn-install');
+    if (installedBtn) installedBtn.hidden = true;
+  });
+
   var KEY = {
     profile: 'chno.crash.profile.v1',
     doses: 'chno.crash.doses.v1',
@@ -1277,6 +1293,26 @@
     openModal(html);
   }
 
+  function requestInstall() {
+    var promptEvent = deferredInstallPrompt;
+    if (!promptEvent || typeof promptEvent.prompt !== 'function') {
+      openInstallHelp();
+      return;
+    }
+    var clearPrompt = function () { deferredInstallPrompt = null; };
+    try {
+      promptEvent.prompt();
+      if (promptEvent.userChoice && typeof promptEvent.userChoice.then === 'function') {
+        promptEvent.userChoice.then(clearPrompt, clearPrompt);
+      } else {
+        clearPrompt();
+      }
+    } catch (err) {
+      clearPrompt();
+      openInstallHelp();
+    }
+  }
+
   function openInstallHelp() {
     openModal('<div class="modal-card">' +
       '<button type="button" class="modal-close" data-act="close" aria-label="닫기">×</button>' +
@@ -1381,7 +1417,7 @@
     $('#btn-sources').addEventListener('click', openSourcesFromFooter);
     $('#btn-sources-2').addEventListener('click', openSourcesModal);
     $('#btn-sleep').addEventListener('click', openSleepModal);
-    $('#btn-install').addEventListener('click', openInstallHelp);
+    $('#btn-install').addEventListener('click', requestInstall);
     $('#theme-chip').addEventListener('click', openGradientModal);
 
     $('#preview-range').addEventListener('input', function () {

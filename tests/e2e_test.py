@@ -16,6 +16,7 @@ import functools
 import http.server
 import json
 import os
+import re
 import socketserver
 import threading
 import time
@@ -348,7 +349,31 @@ class CrashE2E(unittest.TestCase):
             "navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(r => r.length) : 0")
         self.assertGreaterEqual(registered, 1, "서비스 워커 등록")
         source = (ROOT / "app.js").read_text(encoding="utf-8")
-        self.assertNotIn("beforeinstallprompt", source, "설치 배너를 가로채지 않아야 합니다")
+        self.assertIn("beforeinstallprompt", source, "설치 프롬프트를 잡아 두어야 합니다")
+        code = re.sub(r"/\*[\s\S]*?\*/", "", source)  # 주석은 빼고 코드만 본다
+        at = code.index("beforeinstallprompt")
+        self.assertNotIn("preventDefault", code[max(0, at - 200):at + 400],
+                         "설치 배너를 가로채지 않아야 합니다")
+        # beforeinstallprompt 를 잡아 두고, 앱 설치 버튼이 그 프롬프트를 띄우는지
+        page.evaluate(
+            """() => {
+                window.__installCalls = 0;
+                const ev = new Event('beforeinstallprompt');
+                ev.prompt = () => { window.__installCalls += 1; };
+                ev.userChoice = Promise.resolve({ outcome: 'dismissed' });
+                window.dispatchEvent(ev);
+            }"""
+        )
+        page.eval_on_selector("#btn-install", "el => el.click()")
+        page.wait_for_timeout(200)
+        self.assertEqual(page.evaluate("window.__installCalls"), 1, "버튼이 실제 설치 프롬프트를 띄워야 합니다")
+        self.assertFalse(page.is_visible("#modal-title"), "프롬프트가 있으면 도움말 모달은 띄우지 않습니다")
+        # 프롬프트를 이미 쓴 뒤에는 안내 모달로 대체
+        page.evaluate("() => { const ev = new Event('appinstalled'); window.dispatchEvent(ev); }")
+        page.eval_on_selector("#btn-install", "el => el.click()")
+        page.wait_for_timeout(300)
+        self.assertEqual(page.evaluate("window.__installCalls"), 1)
+        self.assertIn("홈 화면에 추가하면", page.inner_text("#modal-body"))
         self.assertEqual(self.errors, [])
         self.context.close()
 
