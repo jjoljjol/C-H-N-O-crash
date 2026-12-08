@@ -1327,8 +1327,9 @@
       if (row) {
         var item = state.itemsById.get(row.getAttribute('data-item'));
         if (!item) return;
-        if ((item.variants || []).length === 1) logDrink(item, item.variants[0]);
-        else openSizeModal(item.id);
+        /* 내 음료는 수정·삭제로 들어갈 수 있도록 항상 사이즈 시트를 연다 */
+        if (item.isCustom || (item.variants || []).length > 1) openSizeModal(item.id);
+        else logDrink(item, item.variants[0]);
       }
     });
 
