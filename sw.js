@@ -6,11 +6,12 @@
  * • 캐시 버전을 올리면 이전 캐시는 activate 에서 지운다.
  * • 바코드 조회(Open Food Facts)는 캐시하지 않는다. 항상 최신 제품 정보를 쓴다.
  */
-const VERSION = 'chno-crash-v3';
+const VERSION = 'chno-crash-v4';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
+  './docs.css',
   './app-core.js',
   './app.js',
   './js/scanner.js',
@@ -67,13 +68,16 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(VERSION).then((cache) => cache.put(request, copy)).catch(() => {});
-        }
-        return response;
-      });
+      return fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(VERSION).then((cache) => cache.put(request, copy)).catch(() => {});
+          }
+          return response;
+        })
+        // 캐시에도 없고 네트워크도 끊긴 경우: respondWith가 거부된 프라미스로 끝나지 않도록
+        .catch(() => Response.error());
     })
   );
 });
